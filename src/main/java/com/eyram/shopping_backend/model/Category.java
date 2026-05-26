@@ -17,7 +17,7 @@ public class Category {
     private Long id;
     private  String name;
 
-    @OneToMany(mappedBy = "product")
+    @OneToMany(mappedBy = "category")
     List<Product> products ;
 
     public Category(String name) {
