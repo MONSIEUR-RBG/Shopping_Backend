@@ -1,6 +1,7 @@
 package com.eyram.shopping_backend.service.product;
 
 import com.eyram.shopping_backend.exception.ProductNotFoundException;
+import com.eyram.shopping_backend.exception.ResourceNotFoundException;
 import com.eyram.shopping_backend.model.Category;
 import com.eyram.shopping_backend.model.Product;
 import com.eyram.shopping_backend.repository.CategoryRepository;
@@ -49,7 +50,7 @@ public class ProductService implements IProductService{
     @Override
     public Product getProductById(Long id) {
         return productRepository.findById(id)
-                .orElseThrow(()-> new ProductNotFoundException("Product not found!"));
+                .orElseThrow(()-> new ResourceNotFoundException("Product not found!"));
     }
 
     @Override
